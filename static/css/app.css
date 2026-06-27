@@ -1,0 +1,212 @@
+:root {
+  --bg: #0f0f1a;
+  --bg2: #1a1a2e;
+  --bg3: #16213e;
+  --accent: #e94560;
+  --accent2: #0f3460;
+  --text: #e0e0e0;
+  --text-muted: #888;
+  --green: #4caf50;
+  --red: #e94560;
+  --border: #2a2a3e;
+  --sidebar-w: 220px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.hidden { display: none !important; }
+
+/* Login */
+#login-screen {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh;
+}
+.login-card {
+  background: var(--bg2);
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  width: 360px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+.logo { font-size: 2rem; color: var(--accent); margin-bottom: 0.25rem; }
+.tagline { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem; }
+.login-card input {
+  width: 100%; padding: 0.75rem; margin-bottom: 0.75rem;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text); font-size: 0.95rem;
+}
+.login-card button {
+  width: 100%; padding: 0.75rem;
+  background: var(--accent); color: #fff; border: none;
+  border-radius: 6px; font-size: 1rem; cursor: pointer;
+}
+.error { color: var(--red); font-size: 0.85rem; margin-top: 0.5rem; }
+
+/* Layout */
+#main-screen { display: flex; min-height: 100vh; }
+
+#sidebar {
+  width: var(--sidebar-w); background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; bottom: 0;
+}
+.sidebar-logo {
+  padding: 1.25rem 1rem; font-size: 1.2rem;
+  color: var(--accent); font-weight: 700;
+  border-bottom: 1px solid var(--border);
+}
+#sidebar ul { list-style: none; flex: 1; padding: 0.5rem 0; }
+#sidebar ul li {
+  padding: 0.7rem 1.25rem; cursor: pointer;
+  color: var(--text-muted); transition: all 0.15s;
+}
+#sidebar ul li:hover { color: var(--text); background: var(--bg3); }
+#sidebar ul li.active { color: var(--accent); background: var(--bg3); border-left: 3px solid var(--accent); }
+.sidebar-footer {
+  padding: 1rem; border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem;
+}
+.sidebar-footer span { flex: 1; color: var(--text-muted); }
+.sidebar-footer button {
+  background: none; border: 1px solid var(--border);
+  color: var(--text-muted); padding: 0.3rem 0.6rem;
+  border-radius: 4px; cursor: pointer; font-size: 0.8rem;
+}
+
+#content {
+  flex: 1; margin-left: var(--sidebar-w);
+  padding: 2rem; overflow-y: auto;
+}
+
+/* Views */
+.view h2 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--text); }
+.view-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+
+/* Buttons */
+.btn-primary {
+  background: var(--accent); color: #fff; border: none;
+  padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+}
+.btn-secondary {
+  background: var(--bg3); color: var(--text); border: 1px solid var(--border);
+  padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem;
+}
+.btn-danger {
+  background: var(--red); color: #fff; border: none;
+  padding: 0.3rem 0.7rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem;
+}
+.btn-sm {
+  background: var(--bg3); color: var(--text); border: 1px solid var(--border);
+  padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem;
+}
+
+/* KPI Grid */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 1rem; margin-bottom: 2rem; }
+.kpi-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 1.25rem;
+}
+.kpi-card .label { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi-card .value { font-size: 1.6rem; font-weight: 700; margin: 0.25rem 0; }
+.kpi-card .change { font-size: 0.8rem; }
+.change.up { color: var(--green); }
+.change.down { color: var(--red); }
+.kpi-revenue .value { color: var(--green); }
+.kpi-expense .value { color: var(--red); }
+.kpi-net .value { color: var(--accent); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; background: var(--bg2); border-radius: 8px; overflow: hidden; }
+thead tr { background: var(--bg3); }
+th { padding: 0.75rem 1rem; text-align: left; color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+td { padding: 0.7rem 1rem; border-top: 1px solid var(--border); }
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+.badge {
+  display: inline-block; padding: 0.2rem 0.5rem;
+  border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+}
+.badge-revenue { background: rgba(76,175,80,0.15); color: var(--green); }
+.badge-expense { background: rgba(233,69,96,0.15); color: var(--red); }
+.badge-upcoming { background: rgba(33,150,243,0.15); color: #2196f3; }
+.badge-completed { background: rgba(76,175,80,0.15); color: var(--green); }
+.badge-cancelled { background: rgba(100,100,100,0.2); color: #888; }
+.badge-pending { background: rgba(255,193,7,0.15); color: #ffc107; }
+.badge-settled { background: rgba(76,175,80,0.15); color: var(--green); }
+.badge-overdue { background: rgba(233,69,96,0.15); color: var(--red); }
+
+/* Period tabs */
+.period-tabs { margin-bottom: 1rem; }
+.period-tabs .tab {
+  background: var(--bg3); color: var(--text-muted);
+  border: 1px solid var(--border); padding: 0.4rem 1rem;
+  cursor: pointer; font-size: 0.85rem;
+}
+.period-tabs .tab:first-child { border-radius: 6px 0 0 6px; }
+.period-tabs .tab:last-child { border-radius: 0 6px 6px 0; }
+.period-tabs .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Filters */
+.filter-row { margin-bottom: 1rem; display: flex; gap: 0.5rem; }
+.filter-row select, .filter-row input {
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); padding: 0.4rem 0.75rem; border-radius: 6px; font-size: 0.85rem;
+}
+
+/* Banners */
+.total-banner {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1rem; margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+#overdue-banner { margin-bottom: 1rem; }
+.overdue-alert {
+  background: rgba(233,69,96,0.1); border: 1px solid var(--red);
+  border-radius: 8px; padding: 0.75rem 1rem; color: var(--red); font-size: 0.9rem;
+}
+
+/* Reports */
+.report-controls { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.report-controls label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+.report-controls input[type=date] {
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); padding: 0.4rem 0.5rem; border-radius: 4px;
+}
+#report-summary .summary-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.summary-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; text-align: center; }
+.summary-card .s-label { font-size: 0.8rem; color: var(--text-muted); }
+.summary-card .s-value { font-size: 1.4rem; font-weight: 700; margin-top: 0.25rem; }
+
+/* Modal */
+#modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+#modal-box {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2rem; width: 480px; max-width: 95vw;
+  max-height: 90vh; overflow-y: auto; position: relative;
+}
+#modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none; color: var(--text-muted);
+  font-size: 1.2rem; cursor: pointer;
+}
+#modal-content h3 { margin-bottom: 1rem; }
+#modal-content .form-group { margin-bottom: 0.75rem; }
+#modal-content label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+#modal-content input, #modal-content select, #modal-content textarea {
+  width: 100%; padding: 0.6rem 0.75rem;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text); border-radius: 6px; font-size: 0.9rem;
+}
+#modal-content textarea { resize: vertical; min-height: 80px; }
+.modal-actions { display: flex; gap: 0.75rem; margin-top: 1rem; justify-content: flex-end; }

@@ -1,0 +1,15 @@
+services:
+  nightcap:
+    image: ghcr.io/pantelis98765/nightcap:latest
+    ports:
+      - "5000:5000"
+    volumes:
+      - nightcap_data:/data
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      DATABASE_PATH: /data/nightcap.db
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-*}
+    restart: unless-stopped
+
+volumes:
+  nightcap_data:
